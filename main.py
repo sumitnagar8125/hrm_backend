@@ -93,7 +93,7 @@ app = FastAPI(title="Zytexa HRM API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:3000"],
     allow_credentials=True,# Set to False unless you need credentialed cross-origin requests (cookies, HTTP auth)
     allow_methods=["*"],
     allow_headers=["*"],
