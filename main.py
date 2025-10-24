@@ -25,6 +25,8 @@ scheduler = BackgroundScheduler(timezone="Asia/Kolkata")
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("scheduler")
 
+      
+
 def remove_old_attendance():
     db = SessionLocal()
     try:
@@ -264,7 +266,7 @@ def get_leave_balance_me(db: Session = Depends(get_db), current_user: User = Dep
 
 
 Base.metadata.create_all(bind=engine) # TODO
-        
+
 # uvicorn main:app --reload
 # http://127.0.0.1:8000/docs
 # for tests run: python -m pytest -q

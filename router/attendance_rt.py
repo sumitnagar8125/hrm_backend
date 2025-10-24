@@ -9,7 +9,7 @@ from services.attendance_rt import *
 from services.timezone_utils import format_ist_time_12h
 from zoneinfo import ZoneInfo
 from schemas import WorkSessionStateOut, WorkSessionDayRow, ClockActionResponse
-
+from services.attendance_rt import _sum_breaks as _sum_breaks
 router = APIRouter(prefix="/attendance-rt", tags=["Attendance RT"])
 
 @router.get("/active", response_model=WorkSessionStateOut)

@@ -15,6 +15,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import relationship, DeclarativeBase
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime, timezone
+from sqlalchemy import Unicode
 
 # TIMEZONE ARCHITECTURE NOTES:
 # =================================
@@ -167,7 +168,8 @@ class PostReaction(Base):
     id = Column(Integer, primary_key=True, index=True)
     post_id = Column(Integer, ForeignKey("posts.id"), nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    emoji = Column(String(10), nullable=False)
+    # i changed String to Unicode
+    emoji = Column(Unicode(20), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     
     # Relationships

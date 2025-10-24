@@ -100,7 +100,8 @@ def toggle_reaction(
         )
         db.add(new_reaction)
         action = "added"
-    
+        # i added
+    print("Received emoji:", reaction.emoji, type(reaction.emoji))
     db.commit()
     return {"message": f"Reaction {action}", "emoji": reaction.emoji}
 
